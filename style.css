@@ -1,0 +1,158 @@
+:root {
+    --bg-color: #0a0a0c; /* Глибокий темний фон */
+    --text-main: #ffffff;
+    --text-muted: #80848a;
+    --accent-color: #8ab4f8; /* М'який Google Blue для акцентів */
+    --line-color: #2a2b2f;
+}
+
+body {
+    font-family: 'Google Sans', 'Product Sans', 'Roboto', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Центруємо по вертикалі */
+    min-height: 100vh;
+    padding: 20px 15px;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Більше повітря між елементами */
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 300; /* Тонкий шрифт для елегантності */
+    margin: 0;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* Налаштування дати */
+.settings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+input[type="datetime-local"] {
+    background-color: transparent;
+    color: var(--text-main);
+    border: none;
+    border-bottom: 1px solid var(--line-color); /* Тільки нижня лінія */
+    padding: 8px 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 1.1rem;
+    width: auto;
+    text-align: center;
+    transition: border-color 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    color-scheme: dark; /* Робить іконку календаря світлою в Chrome/Safari */
+}
+
+input[type="datetime-local"]:focus {
+    border-bottom-color: var(--accent-color);
+}
+
+/* Блоки з таймерами */
+.timers {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+@media (min-width: 600px) {
+    .timers {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .timer-section {
+        flex: 1;
+    }
+}
+
+.time-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Забираємо фон блоків, лишаємо лише чистий текст */
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 50px;
+}
+
+.time-unit .number {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    font-weight: 300;
+    color: var(--text-main);
+    line-height: 1;
+}
+
+.time-unit .label {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* Прогрес-бар */
+.progress-section {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 4px; /* Дуже тонка лінія */
+    background-color: var(--line-color);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--accent-color);
+    width: 0%;
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-text {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 300;
+    color: var(--accent-color);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}

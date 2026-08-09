@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Підключення шрифту Google (Roboto) з різною товщиною для мінімалізму -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Until We Meet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Until We Meet</h1>
+
+        <div class="settings">
+            <label for="reunion-date">Reunion Date</label>
+            <input type="datetime-local" id="reunion-date">
+        </div>
+
+        <div class="timers">
+            <div class="timer-section">
+                <h2>Time Apart</h2>
+                <div id="time-passed" class="time-display">
+                    <!-- Заповнюється через JS -->
+                </div>
+            </div>
+
+            <div class="timer-section">
+                <h2>Time Left</h2>
+                <div id="time-left" class="time-display">
+                    <!-- Заповнюється через JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2>Journey Progress</h2>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div id="progress-text" class="progress-text">0.000%</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
